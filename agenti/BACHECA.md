@@ -5,7 +5,7 @@ Qui designer, sviluppatore e revisore si passano il lavoro. Ognuno la legge all'
 ## Settimana in corso
 
 - Branch: `settimana/2026-49`, aperto **sopra** `settimana/2026-48` perché le pull request #1, #2, #3, #5 e #6 non sono ancora unite.
-- Pull request: #PRNUM (bozza).
+- Pull request: [#7](https://github.com/pioggiacommerciale-byte/trama-sito/pull/7) (bozza).
 - Stato: designer (30/11) fatto. Tocca allo sviluppatore, poi al revisore.
 - Fatto dal designer (30/11): nessuna voce `[designer]` aperta nella lista, quindi ho preso la nota lasciata dal revisore il 30/10, **le scelte non usano più il bronzo**. `BRIEF.md` riserva il bronzo alle azioni principali e allo strato in stampa; le pillole scelte del modulo erano piene di bronzo proprio sopra "Invia la richiesta", e la miniatura della trama scelta aveva il bordo bronzo.
   - Pillola scelta (modulo): piena in `--ink` con testo `--bg`, cioè in negativo, col segno ✓ che c'era già. Contrasto circa 16:1 in chiaro e in scuro. Ora l'unico bronzo nel modulo è il bottone "Invia la richiesta".
@@ -225,4 +225,4 @@ Una riga per miglioria, la prima in alto è la più importante. Tra parentesi qu
 - 2026-11-23 · designer · Nessuna voce [designer] aperta: proposto e fatto l'apertura morbida delle risposte nelle Domande. Branch settimana/2026-48 aperto sopra la 2026-47 (#1, #2, #3 e #5 non ancora unite), PR #6 in bozza.
 - 2026-11-25 · sviluppatore · Domande provate con la ricerca nella pagina (le risposte chiuse si aprono da sole) e su telefono simulato (la pagina non salta): nessuna modifica al sito. PR #6 in bozza, tocca al revisore.
 - 2026-11-27 · revisore · Revisione della settimana 2026-48: tutto a posto, corretto solo un commento fuori posto in styles.css, pull request #6 segnata pronta.
-- 2026-11-30 · designer · Nessuna voce [designer] aperta: preso la nota del revisore del 30/10, le scelte (pillole del modulo, trama scelta) non usano più il bronzo ma --ink. Branch settimana/2026-49 aperto sopra la 2026-48 (#1, #2, #3, #5 e #6 non ancora unite), PR #PRNUM in bozza.
+- 2026-11-30 · designer · Nessuna voce [designer] aperta: preso la nota del revisore del 30/10, le scelte (pillole del modulo, trama scelta) non usano più il bronzo ma --ink. Branch settimana/2026-49 aperto sopra la 2026-48 (#1, #2, #3, #5 e #6 non ancora unite), PR #7 in bozza.
