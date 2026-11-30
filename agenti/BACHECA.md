@@ -4,7 +4,18 @@ Qui designer, sviluppatore e revisore si passano il lavoro. Ognuno la legge all'
 
 ## Settimana in corso
 
-_(nessuna: la prossima la apre il designer)_
+- Branch: `settimana/2026-49`, aperto **sopra** `settimana/2026-48` perché le pull request #1, #2, #3, #5 e #6 non sono ancora unite.
+- Pull request: #PRNUM (bozza).
+- Stato: designer (30/11) fatto. Tocca allo sviluppatore, poi al revisore.
+- Fatto dal designer (30/11): nessuna voce `[designer]` aperta nella lista, quindi ho preso la nota lasciata dal revisore il 30/10, **le scelte non usano più il bronzo**. `BRIEF.md` riserva il bronzo alle azioni principali e allo strato in stampa; le pillole scelte del modulo erano piene di bronzo proprio sopra "Invia la richiesta", e la miniatura della trama scelta aveva il bordo bronzo.
+  - Pillola scelta (modulo): piena in `--ink` con testo `--bg`, cioè in negativo, col segno ✓ che c'era già. Contrasto circa 16:1 in chiaro e in scuro. Ora l'unico bronzo nel modulo è il bottone "Invia la richiesta".
+  - Trama scelta (Il dettaglio): bordo pieno in `--ink` (doppio, come prima) e nome a peso 600, così la scelta si vede anche senza colore.
+  - Solo due righe in `styles.css`, nessun testo cambiato, nessun colore nuovo (solo token). Il contorno del focus resta bronzo come nel resto del sito.
+  - Provato a 400 e 1280 px, chiaro e scuro, con e senza movimento ridotto: colori giusti, nessuno scorrimento orizzontale, nessun errore in console (caratteri di Google bloccati da qui).
+- Lasciato allo sviluppatore:
+  - provare su telefono (tocco) che la pillola scelta e la miniatura si leggano bene, anche quando le trame si alternano da sole (il nome passa a peso 600: controllare che non faccia saltare la riga);
+  - poi una miglioria `[sviluppatore]`, se ne compare una nella lista.
+- Per il titolare: se preferisci il bronzo di prima sulle scelte, basta dirlo e si torna indietro (due righe).
 
 ## Settimana precedente (2026-48, pull request #6 in attesa del titolare)
 
@@ -173,6 +184,7 @@ Una riga per miglioria, la prima in alto è la più importante. Tra parentesi qu
 - [x] [designer] Menu che segna la sezione in cui ti trovi (proposta del designer, 09/11): link sottolineato mentre scorri, tacca nel pannello del telefono, `aria-current`. Fatto (vedi "Settimana in corso"); l'11/11 lo sviluppatore ha aggiunto al menu "Il dettaglio".
 - [x] [designer] Modulo con errori spiegati campo per campo (proposta del designer, 16/11): frase sotto il campo, segno "!", `aria-describedby`, aggiornamento mentre scrivi. Fatto dal designer; il 18/11 lo sviluppatore l'ha provato col lettore di schermo simulato e rifinito (vedi "Settimana in corso"). Rivisto il 20/11.
 - [x] [designer] Domande che si aprono scorrendo (proposta del designer, 23/11): apertura e chiusura morbide della risposta, solo CSS, ferme col movimento ridotto. Fatto dal designer; il 25/11 lo sviluppatore ha provato ricerca nella pagina e telefono, nessuna modifica. Rivisto il 27/11.
+- [x] [designer] Scelte senza bronzo (dalla nota del revisore del 30/10): pillole scelte del modulo in negativo `--ink`, miniatura della trama scelta con bordo `--ink`. Il bronzo resta ad azioni principali e strato in stampa. Fatto dal designer il 30/11 (vedi "Settimana in corso").
 - [x] [revisore] Controllo completo di contrasto e testi del sito attuale. Fatto nella revisione del 28/10 sera: testi secondari tutti sopra 4,5:1, testi in italiano corretti.
 
 ## Domande per il titolare
@@ -213,3 +225,4 @@ Una riga per miglioria, la prima in alto è la più importante. Tra parentesi qu
 - 2026-11-23 · designer · Nessuna voce [designer] aperta: proposto e fatto l'apertura morbida delle risposte nelle Domande. Branch settimana/2026-48 aperto sopra la 2026-47 (#1, #2, #3 e #5 non ancora unite), PR #6 in bozza.
 - 2026-11-25 · sviluppatore · Domande provate con la ricerca nella pagina (le risposte chiuse si aprono da sole) e su telefono simulato (la pagina non salta): nessuna modifica al sito. PR #6 in bozza, tocca al revisore.
 - 2026-11-27 · revisore · Revisione della settimana 2026-48: tutto a posto, corretto solo un commento fuori posto in styles.css, pull request #6 segnata pronta.
+- 2026-11-30 · designer · Nessuna voce [designer] aperta: preso la nota del revisore del 30/10, le scelte (pillole del modulo, trama scelta) non usano più il bronzo ma --ink. Branch settimana/2026-49 aperto sopra la 2026-48 (#1, #2, #3, #5 e #6 non ancora unite), PR #PRNUM in bozza.
