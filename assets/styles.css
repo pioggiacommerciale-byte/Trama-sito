@@ -413,6 +413,9 @@ h3 {
 /* trama scelta: bordo pieno in --ink, niente bronzo (è una scelta, non un'azione: BRIEF.md) */
 .tr-chip[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); font-weight: 600; }
 @media (max-width: 560px) { .tr-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* quando la colonna è stretta (es. 861-1030 px, testo e trama affiancati) sei miniature non bastano per i nomi: tre per riga */
+.trame { position: relative; container: trame / inline-size; }
+@container trame (max-width: 480px) { .tr-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .tr-chip { transition: none; } .tr-chip:hover { transform: none; } }
 @media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } }
 

@@ -6,7 +6,7 @@ Qui designer, sviluppatore e revisore si passano il lavoro. Ognuno la legge all'
 
 - Branch: `settimana/2026-49`, aperto **sopra** `settimana/2026-48` perché le pull request #1, #2, #3, #5 e #6 non sono ancora unite.
 - Pull request: [#7](https://github.com/pioggiacommerciale-byte/trama-sito/pull/7) (bozza).
-- Stato: designer (30/11) fatto. Tocca allo sviluppatore, poi al revisore.
+- Stato: designer (30/11) e sviluppatore (02/12) fatti. Tocca al revisore.
 - Fatto dal designer (30/11): nessuna voce `[designer]` aperta nella lista, quindi ho preso la nota lasciata dal revisore il 30/10, **le scelte non usano più il bronzo**. `BRIEF.md` riserva il bronzo alle azioni principali e allo strato in stampa; le pillole scelte del modulo erano piene di bronzo proprio sopra "Invia la richiesta", e la miniatura della trama scelta aveva il bordo bronzo.
   - Pillola scelta (modulo): piena in `--ink` con testo `--bg`, cioè in negativo, col segno ✓ che c'era già. Contrasto circa 16:1 in chiaro e in scuro. Ora l'unico bronzo nel modulo è il bottone "Invia la richiesta".
   - Trama scelta (Il dettaglio): bordo pieno in `--ink` (doppio, come prima) e nome a peso 600, così la scelta si vede anche senza colore.
@@ -16,6 +16,13 @@ Qui designer, sviluppatore e revisore si passano il lavoro. Ognuno la legge all'
   - provare su telefono (tocco) che la pillola scelta e la miniatura si leggano bene, anche quando le trame si alternano da sole (il nome passa a peso 600: controllare che non faccia saltare la riga);
   - poi una miglioria `[sviluppatore]`, se ne compare una nella lista.
 - Per il titolare: se preferisci il bronzo di prima sulle scelte, basta dirlo e si torna indietro (due righe).
+- Fatto dallo sviluppatore (02/12): provate le scelte del designer su telefono simulato (Pixel 7 e iPhone SE, tocco vero) e a 320-1280 px; trovati e corretti **due salti** nella sezione Il dettaglio.
+  - **Colori: a posto, nessuna modifica.** Pillola scelta toccata: contrasto 15,9:1 in chiaro e 15,7:1 in scuro. Trama scelta: nome 18:1 in chiaro, 14,6:1 in scuro, bordo `--ink` ben visibile. Il nome a peso 600 non fa saltare la riga: l'altezza delle miniature resta 242 px mentre le trame si alternano da sole.
+  - **Nomi tagliati tra 861 e 940 px** (tablet in orizzontale, portatili piccoli): con testo e trama affiancati le sei miniature erano larghe 48-55 px e "Intreccio", "Diamanti", "Organico" finivano coi puntini (succedeva già prima, il peso 600 allargava un poco la fascia). Ora, quando la colonna è sotto i 480 px, le miniature vanno **tre per riga** come su telefono (regola `@container` su `.trame` in `styles.css`; i browser vecchi tengono il comportamento di prima). Provato da 320 a 1280 px: nessun nome tagliato.
+  - **Miniature che saltavano su e giù ogni 6 secondi**: le descrizioni hanno lunghezze diverse (una o due righe, tre su iPhone SE), quindi a ogni cambio automatico le miniature sotto si spostavano di 21-44 px, anche sotto il dito. Ora `main.js` misura la descrizione più lunga su una copia nascosta (alla larghezza attuale, di nuovo se cambia la larghezza o arrivano i caratteri) e fissa l'altezza del riquadro: miniature ferme al pixel con tutte e sei le trame, a 400, 900 e 1280 px, su Pixel 7 e iPhone SE. Se JavaScript non parte non cambia nulla. Sotto le descrizioni corte resta un po' di spazio vuoto: è il prezzo per non saltare.
+  - Provato a 400 px, Pixel 7, iPhone SE, 900 e 1280 px, chiaro e scuro, con e senza movimento ridotto: nessuno scorrimento orizzontale, nessun errore in console (caratteri di Google bloccati da qui).
+  - Nessuna miglioria `[sviluppatore]` aperta nella lista: non ne ho presa un'altra.
+- Lasciato al revisore: rileggere le tre righe nuove in `styles.css` (dopo `.tr-picker` a 560 px) e la funzione `holdInfo` in `main.js`; se possibile provare su un tablet vero in orizzontale (miniature tre per riga, nomi interi).
 
 ## Settimana precedente (2026-48, pull request #6 in attesa del titolare)
 
@@ -185,6 +192,7 @@ Una riga per miglioria, la prima in alto è la più importante. Tra parentesi qu
 - [x] [designer] Modulo con errori spiegati campo per campo (proposta del designer, 16/11): frase sotto il campo, segno "!", `aria-describedby`, aggiornamento mentre scrivi. Fatto dal designer; il 18/11 lo sviluppatore l'ha provato col lettore di schermo simulato e rifinito (vedi "Settimana in corso"). Rivisto il 20/11.
 - [x] [designer] Domande che si aprono scorrendo (proposta del designer, 23/11): apertura e chiusura morbide della risposta, solo CSS, ferme col movimento ridotto. Fatto dal designer; il 25/11 lo sviluppatore ha provato ricerca nella pagina e telefono, nessuna modifica. Rivisto il 27/11.
 - [x] [designer] Scelte senza bronzo (dalla nota del revisore del 30/10): pillole scelte del modulo in negativo `--ink`, miniatura della trama scelta con bordo `--ink`. Il bronzo resta ad azioni principali e strato in stampa. Fatto dal designer il 30/11 (vedi "Settimana in corso").
+- [x] [sviluppatore] Il dettaglio senza salti (dalle prove del 02/12): miniature tre per riga quando la colonna è stretta, così i nomi non si tagliano; altezza della descrizione fissa, così le miniature non si spostano a ogni cambio di trama. Fatto il 02/12.
 - [x] [revisore] Controllo completo di contrasto e testi del sito attuale. Fatto nella revisione del 28/10 sera: testi secondari tutti sopra 4,5:1, testi in italiano corretti.
 
 ## Domande per il titolare
@@ -226,3 +234,4 @@ Una riga per miglioria, la prima in alto è la più importante. Tra parentesi qu
 - 2026-11-25 · sviluppatore · Domande provate con la ricerca nella pagina (le risposte chiuse si aprono da sole) e su telefono simulato (la pagina non salta): nessuna modifica al sito. PR #6 in bozza, tocca al revisore.
 - 2026-11-27 · revisore · Revisione della settimana 2026-48: tutto a posto, corretto solo un commento fuori posto in styles.css, pull request #6 segnata pronta.
 - 2026-11-30 · designer · Nessuna voce [designer] aperta: preso la nota del revisore del 30/10, le scelte (pillole del modulo, trama scelta) non usano più il bronzo ma --ink. Branch settimana/2026-49 aperto sopra la 2026-48 (#1, #2, #3, #5 e #6 non ancora unite), PR #7 in bozza.
+- 2026-12-02 · sviluppatore · Scelte senza bronzo provate su telefono (contrasto 15-18:1, nessun salto di riga). Corretti due salti nel Dettaglio: nomi tagliati tra 861 e 940 px (ora tre miniature per riga) e miniature che si spostavano a ogni cambio di trama (altezza della descrizione fissa). PR #7 in bozza, tocca al revisore.

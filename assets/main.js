@@ -863,12 +863,35 @@
         select(b.dataset.tex, true);
       });
     });
+    // le descrizioni hanno lunghezze diverse: senza un'altezza fissa, a ogni cambio automatico
+    // le miniature sotto salterebbero su e giù (anche sotto il dito, su telefono).
+    // Si misura la descrizione più lunga su una copia nascosta, alla larghezza di adesso.
+    function holdInfo() {
+      var info = descEl && descEl.parentNode;
+      if (!info || !info.parentNode) return;
+      var w = info.getBoundingClientRect().width;
+      if (!w) return;
+      var copy = info.cloneNode(true);
+      copy.removeAttribute("id"); copy.removeAttribute("aria-live"); copy.setAttribute("aria-hidden", "true");
+      Array.prototype.forEach.call(copy.querySelectorAll("[id]"), function (n) { n.removeAttribute("id"); });
+      copy.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;min-height:0;width:" + w + "px";
+      info.parentNode.appendChild(copy);
+      var d = copy.querySelector("span"), max = 0;
+      Object.keys(TEX).forEach(function (k) {
+        if (d) d.textContent = TEX[k].desc;
+        max = Math.max(max, copy.getBoundingClientRect().height);
+      });
+      info.parentNode.removeChild(copy);
+      if (max) info.style.minHeight = Math.ceil(max) + "px";
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (started) holdInfo(); });
     var lastSig = "";
     function start() {
       if (started) return;
       started = true;
       var s0 = getComputedStyle(root);
       lastSig = s0.getPropertyValue("--fil-lit") + s0.getPropertyValue("--stage") + stageSize().join("x") + (window.devicePixelRatio || 1);
+      holdInfo();
       drawThumbs();
       select(cur, true);
     }
@@ -887,7 +910,7 @@
         if (!started) return;
         var s = getComputedStyle(root), sig = s.getPropertyValue("--fil-lit") + s.getPropertyValue("--stage") + stageSize().join("x") + (window.devicePixelRatio || 1);
         if (sig === lastSig) return;
-        lastSig = sig; cache = {}; drawThumbs(); img = imageFor(cur); if (!raf) { draw(1, 0); setRead(1); }
+        lastSig = sig; cache = {}; holdInfo(); drawThumbs(); img = imageFor(cur); if (!raf) { draw(1, 0); setRead(1); }
       }
     };
   })();
