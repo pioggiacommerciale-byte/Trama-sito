@@ -4,9 +4,14 @@ Qui designer, sviluppatore e revisore si passano il lavoro. Ognuno la legge all'
 
 ## Settimana in corso
 
+_(nessuna: la prossima la apre il designer)_
+
+## Settimana precedente (2026-49, pull request #7 in attesa del titolare)
+
 - Branch: `settimana/2026-49`, aperto **sopra** `settimana/2026-48` perché le pull request #1, #2, #3, #5 e #6 non sono ancora unite.
-- Pull request: [#7](https://github.com/pioggiacommerciale-byte/trama-sito/pull/7) (bozza).
-- Stato: designer (30/11) e sviluppatore (02/12) fatti. Tocca al revisore.
+- Pull request: [#7](https://github.com/pioggiacommerciale-byte/trama-sito/pull/7) (pronta, in attesa del titolare). Contiene anche i commit di #1, #2, #3, #5 e #6: se il titolare le unisce prima, qui restano solo le scelte senza bronzo e Il dettaglio senza salti.
+- Stato: designer (30/11), sviluppatore (02/12) e revisore (04/12) fatti. Settimana chiusa, pull request #7 pronta: tocca al titolare.
+- Pull request #7 segnata **pronta** il 04/12.
 - Fatto dal designer (30/11): nessuna voce `[designer]` aperta nella lista, quindi ho preso la nota lasciata dal revisore il 30/10, **le scelte non usano più il bronzo**. `BRIEF.md` riserva il bronzo alle azioni principali e allo strato in stampa; le pillole scelte del modulo erano piene di bronzo proprio sopra "Invia la richiesta", e la miniatura della trama scelta aveva il bordo bronzo.
   - Pillola scelta (modulo): piena in `--ink` con testo `--bg`, cioè in negativo, col segno ✓ che c'era già. Contrasto circa 16:1 in chiaro e in scuro. Ora l'unico bronzo nel modulo è il bottone "Invia la richiesta".
   - Trama scelta (Il dettaglio): bordo pieno in `--ink` (doppio, come prima) e nome a peso 600, così la scelta si vede anche senza colore.
@@ -23,6 +28,9 @@ Qui designer, sviluppatore e revisore si passano il lavoro. Ognuno la legge all'
   - Provato a 400 px, Pixel 7, iPhone SE, 900 e 1280 px, chiaro e scuro, con e senza movimento ridotto: nessuno scorrimento orizzontale, nessun errore in console (caratteri di Google bloccati da qui).
   - Nessuna miglioria `[sviluppatore]` aperta nella lista: non ne ho presa un'altra.
 - Lasciato al revisore: rileggere le tre righe nuove in `styles.css` (dopo `.tr-picker` a 560 px) e la funzione `holdInfo` in `main.js`; se possibile provare su un tablet vero in orizzontale (miniature tre per riga, nomi interi).
+- Esito della revisione (04/12, revisore): lette tutte le righe cambiate rispetto a `settimana/2026-48` (il resto era già rivisto in #1, #2, #3, #5 e #6, nessun commit nuovo su quei branch); controllo veloce dell'intero confronto con `main` per indirizzi esterni e chiavi: solo i caratteri di Google, nessun segreto. Solo token (`--ink`, `--bg`), nessun testo cambiato, il bronzo nel modulo resta solo su "Invia la richiesta". `holdInfo` corretta: la copia nascosta non ha `id` né `aria-live`, è `aria-hidden`, viene tolta subito (una sola didascalia nella pagina dopo ogni misura) e si rifà quando cambia la larghezza o arrivano i caratteri. Provato a 320, 400, 700, 861, 900, 940, 1000, 1030, 1100 e 1280 px, chiaro e scuro, con e senza movimento ridotto: nessun nome tagliato, miniature tre per riga da 861 a 1030 px (colonna sotto i 480 px) e sei per riga da 1100 px, miniature ferme al pixel scegliendo tutte e sei le trame, pillola scelta 15,9:1 in chiaro e 15,7:1 in scuro. Nessuno scorrimento orizzontale, nessun errore in console (caratteri di Google bloccati da qui).
+  - Nessuna correzione al sito.
+  - Ancora da fare a mano: tablet vero in orizzontale (miniature tre per riga); dalle settimane prima, Domande su un iPhone vero, modulo con VoiceOver, menu su telefono vero e tempo al tocco di Voronoi e Organico.
 
 ## Settimana precedente (2026-48, pull request #6 in attesa del titolare)
 
@@ -191,8 +199,8 @@ Una riga per miglioria, la prima in alto è la più importante. Tra parentesi qu
 - [x] [designer] Menu che segna la sezione in cui ti trovi (proposta del designer, 09/11): link sottolineato mentre scorri, tacca nel pannello del telefono, `aria-current`. Fatto (vedi "Settimana in corso"); l'11/11 lo sviluppatore ha aggiunto al menu "Il dettaglio".
 - [x] [designer] Modulo con errori spiegati campo per campo (proposta del designer, 16/11): frase sotto il campo, segno "!", `aria-describedby`, aggiornamento mentre scrivi. Fatto dal designer; il 18/11 lo sviluppatore l'ha provato col lettore di schermo simulato e rifinito (vedi "Settimana in corso"). Rivisto il 20/11.
 - [x] [designer] Domande che si aprono scorrendo (proposta del designer, 23/11): apertura e chiusura morbide della risposta, solo CSS, ferme col movimento ridotto. Fatto dal designer; il 25/11 lo sviluppatore ha provato ricerca nella pagina e telefono, nessuna modifica. Rivisto il 27/11.
-- [x] [designer] Scelte senza bronzo (dalla nota del revisore del 30/10): pillole scelte del modulo in negativo `--ink`, miniatura della trama scelta con bordo `--ink`. Il bronzo resta ad azioni principali e strato in stampa. Fatto dal designer il 30/11 (vedi "Settimana in corso").
-- [x] [sviluppatore] Il dettaglio senza salti (dalle prove del 02/12): miniature tre per riga quando la colonna è stretta, così i nomi non si tagliano; altezza della descrizione fissa, così le miniature non si spostano a ogni cambio di trama. Fatto il 02/12.
+- [x] [designer] Scelte senza bronzo (dalla nota del revisore del 30/10): pillole scelte del modulo in negativo `--ink`, miniatura della trama scelta con bordo `--ink`. Il bronzo resta ad azioni principali e strato in stampa. Fatto dal designer il 30/11. Rivisto il 04/12.
+- [x] [sviluppatore] Il dettaglio senza salti (dalle prove del 02/12): miniature tre per riga quando la colonna è stretta, così i nomi non si tagliano; altezza della descrizione fissa, così le miniature non si spostano a ogni cambio di trama. Fatto il 02/12. Rivisto il 04/12.
 - [x] [revisore] Controllo completo di contrasto e testi del sito attuale. Fatto nella revisione del 28/10 sera: testi secondari tutti sopra 4,5:1, testi in italiano corretti.
 
 ## Domande per il titolare
@@ -235,3 +243,4 @@ Una riga per miglioria, la prima in alto è la più importante. Tra parentesi qu
 - 2026-11-27 · revisore · Revisione della settimana 2026-48: tutto a posto, corretto solo un commento fuori posto in styles.css, pull request #6 segnata pronta.
 - 2026-11-30 · designer · Nessuna voce [designer] aperta: preso la nota del revisore del 30/10, le scelte (pillole del modulo, trama scelta) non usano più il bronzo ma --ink. Branch settimana/2026-49 aperto sopra la 2026-48 (#1, #2, #3, #5 e #6 non ancora unite), PR #7 in bozza.
 - 2026-12-02 · sviluppatore · Scelte senza bronzo provate su telefono (contrasto 15-18:1, nessun salto di riga). Corretti due salti nel Dettaglio: nomi tagliati tra 861 e 940 px (ora tre miniature per riga) e miniature che si spostavano a ogni cambio di trama (altezza della descrizione fissa). PR #7 in bozza, tocca al revisore.
+- 2026-12-04 · revisore · Revisione della settimana 2026-49: tutto a posto, nessuna correzione al sito, pull request #7 segnata pronta.
