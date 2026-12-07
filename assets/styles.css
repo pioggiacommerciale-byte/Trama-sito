@@ -497,6 +497,25 @@ h3 {
   font-family: var(--f-display); font-stretch: 125%; font-weight: 800; letter-spacing: -0.02em;
   font-size: clamp(72px, 19vw, 240px); line-height: 0.85; color: var(--foot-mark);
 }
+/* mappa del sito: le sezioni in fila, che vanno a capo su telefono; "Torna all'inizio" in fondo a destra.
+   Niente bronzo: sono indicazioni, non azioni. Righe alte almeno 44 px per il dito. */
+.foot-nav {
+  display: flex; flex-wrap: wrap; gap: 0 24px;
+  padding-block: 4px 14px; border-bottom: 1px solid var(--line);
+}
+.foot-nav a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-size: 15px; color: var(--ink-2); text-decoration: none;
+  text-decoration-line: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px;
+  text-decoration-color: transparent;
+}
+.foot-nav a:hover, .foot-nav a:focus-visible, .foot-nav a:active { color: var(--ink); text-decoration-color: currentColor; }
+.foot-nav .foot-top { margin-left: auto; font-family: var(--f-mono); font-size: 13.5px; font-weight: 500; gap: 6px; }
+@media (max-width: 560px) {
+  /* su telefono due colonne ordinate, il ritorno all'inizio su una riga sua */
+  .foot-nav { display: grid; grid-template-columns: 1fr 1fr; }
+  .foot-nav .foot-top { grid-column: 1 / -1; margin-left: 0; }
+}
 .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--ink-3); font-size: 14px; }
 
 /* ---------- movimento ----------
@@ -627,6 +646,12 @@ h3 {
 /* link di testo (Ristampa) */
 .link { transition: text-decoration-color var(--t-fast) ease, color var(--t-fast) ease; }
 .link:hover, .link:active { color: var(--ink); text-decoration-color: currentColor; }
+
+/* mappa del piè di pagina: la sottolineatura compare sfumando, come per Ristampa */
+.foot-nav a { transition: text-decoration-color var(--t-fast) ease, color var(--t-fast) ease; }
+.foot-nav .foot-top span { display: inline-block; transition: transform var(--t-fast) var(--ease-out); }
+@media (hover: hover) { .foot-nav .foot-top:hover span { transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { .foot-nav a, .foot-nav .foot-top span { transition: none; } .foot-nav .foot-top:hover span { transform: none; } }
 
 /* domande: la riga reagisce al passaggio e al tocco */
 .faq summary { transition: color var(--t-fast) ease; }
