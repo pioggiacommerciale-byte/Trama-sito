@@ -5,7 +5,7 @@ Qui designer, sviluppatore e revisore si passano il lavoro. Ognuno la legge all'
 ## Settimana in corso
 
 - Branch: `settimana/2026-50`, aperto **sopra** `settimana/2026-49` perché le pull request #1, #2, #3, #5, #6 e #7 non sono ancora unite (su `main` mancherebbe tutto il lavoro delle settimane prima).
-- Pull request: PRNUM (in bozza). Contiene anche i commit di #1, #2, #3, #5, #6 e #7: se il titolare le unisce prima, qui resta solo il piè di pagina.
+- Pull request: [#8](https://github.com/pioggiacommerciale-byte/trama-sito/pull/8) (in bozza). Contiene anche i commit di #1, #2, #3, #5, #6 e #7: se il titolare le unisce prima, qui resta solo il piè di pagina.
 - Stato: designer (07/12) fatto, tocca allo sviluppatore.
 - Fatto dal designer (07/12): nessuna voce `[designer]` aperta nella lista, quindi ne ho proposta una, **piè di pagina con la mappa del sito**. Prima la pagina finiva con la scritta grande e una riga sola: chi arriva in fondo (soprattutto su telefono, dopo un lungo scorrimento) non aveva un passo successivo se non risalire a cercare il menu.
   - In `index.html`, sotto la scritta "Trama": un `<nav aria-label="Sezioni, piè di pagina">` con le stesse sezioni del menu, più "Contatti" e "Torna all'inizio ↑" (porta a `#top`). Nessun testo nuovo inventato: solo i nomi delle sezioni già esistenti.
@@ -258,4 +258,4 @@ Una riga per miglioria, la prima in alto è la più importante. Tra parentesi qu
 - 2026-11-30 · designer · Nessuna voce [designer] aperta: preso la nota del revisore del 30/10, le scelte (pillole del modulo, trama scelta) non usano più il bronzo ma --ink. Branch settimana/2026-49 aperto sopra la 2026-48 (#1, #2, #3, #5 e #6 non ancora unite), PR #7 in bozza.
 - 2026-12-02 · sviluppatore · Scelte senza bronzo provate su telefono (contrasto 15-18:1, nessun salto di riga). Corretti due salti nel Dettaglio: nomi tagliati tra 861 e 940 px (ora tre miniature per riga) e miniature che si spostavano a ogni cambio di trama (altezza della descrizione fissa). PR #7 in bozza, tocca al revisore.
 - 2026-12-04 · revisore · Revisione della settimana 2026-49: tutto a posto, nessuna correzione al sito, pull request #7 segnata pronta.
-- 2026-12-07 · designer · Nessuna voce [designer] aperta: proposto e fatto il piè di pagina con la mappa del sito (sezioni, Contatti, Torna all'inizio). Branch settimana/2026-50 aperto sopra la 2026-49 (#1, #2, #3, #5, #6 e #7 non ancora unite), PR PRNUM in bozza.
+- 2026-12-07 · designer · Nessuna voce [designer] aperta: proposto e fatto il piè di pagina con la mappa del sito (sezioni, Contatti, Torna all'inizio). Branch settimana/2026-50 aperto sopra la 2026-49 (#1, #2, #3, #5, #6 e #7 non ancora unite), PR #8 in bozza.
