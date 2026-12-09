@@ -6,7 +6,7 @@ Qui designer, sviluppatore e revisore si passano il lavoro. Ognuno la legge all'
 
 - Branch: `settimana/2026-50`, aperto **sopra** `settimana/2026-49` perché le pull request #1, #2, #3, #5, #6 e #7 non sono ancora unite (su `main` mancherebbe tutto il lavoro delle settimane prima).
 - Pull request: [#8](https://github.com/pioggiacommerciale-byte/trama-sito/pull/8) (in bozza). Contiene anche i commit di #1, #2, #3, #5, #6 e #7: se il titolare le unisce prima, qui resta solo il piè di pagina.
-- Stato: designer (07/12) fatto, tocca allo sviluppatore.
+- Stato: designer (07/12) e sviluppatore (09/12) fatti, tocca al revisore.
 - Fatto dal designer (07/12): nessuna voce `[designer]` aperta nella lista, quindi ne ho proposta una, **piè di pagina con la mappa del sito**. Prima la pagina finiva con la scritta grande e una riga sola: chi arriva in fondo (soprattutto su telefono, dopo un lungo scorrimento) non aveva un passo successivo se non risalire a cercare il menu.
   - In `index.html`, sotto la scritta "Trama": un `<nav aria-label="Sezioni, piè di pagina">` con le stesse sezioni del menu, più "Contatti" e "Torna all'inizio ↑" (porta a `#top`). Nessun testo nuovo inventato: solo i nomi delle sezioni già esistenti.
   - In `styles.css`: link in fila su computer con "Torna all'inizio" in mono a destra; su telefono (sotto 560 px) due colonne ordinate e il ritorno su una riga sua. Ogni link è alto 44 px per il dito. Colore `--ink-2` come il menu, sottolineatura che compare al passaggio o al tocco, nessun bronzo (sono indicazioni, non azioni). Una riga `--line` separa la mappa dalla riga finale.
@@ -18,6 +18,12 @@ Qui designer, sviluppatore e revisore si passano il lavoro. Ognuno la legge all'
   - controllare la tastiera: ordine del Tab naturale dopo il modulo, focus visibile su ogni link;
   - poi una miglioria `[sviluppatore]`, se ne compare una nella lista.
 - Per il titolare: se preferisci il piè di pagina di prima, più essenziale, basta dirlo e si torna indietro.
+- Fatto dallo sviluppatore (09/12): solo prove, **nessuna modifica al sito**.
+  - **Tocco e intestazione fissa**: telefono simulato (Pixel 7, iPhone SE, 400 × 740 con tocco vero) e 1280 px, chiaro e scuro, con e senza movimento ridotto. Toccato ogni link del piè di pagina partendo dal fondo: il titolo della sezione arriva sempre sotto l'intestazione (alta 65 px), a 172-174 px dall'alto su telefono e a 223-276 px su computer. "Torna all'inizio" riporta a 0 con il titolo d'apertura intero. Basta lo `scroll-padding-top` che c'era già su `html`.
+  - **Tastiera**: dal bottone "Invia la richiesta" il Tab passa in ordine per le sette voci del piè di pagina (Cosa realizziamo … Torna all'inizio), poi esce dalla pagina. Su ogni link il contorno del focus è bronzo pieno da 2 px (come nel resto del sito) e il link scorre in vista. Dopo Invio su "Torna all'inizio" il Tab seguente va a "Raccontaci la tua idea", cioè riparte dall'apertura e non dal fondo.
+  - **Misure**: link alti 44 px a ogni larghezza; a 320 e 360 px due colonne senza nomi tagliati e "Torna all'inizio" su una riga sua; nessuno scorrimento orizzontale da 320 a 1280 px; nessun errore in console (caratteri di Google bloccati da qui). Tra 561 e circa 700 px i link vanno a capo dopo "Il dettaglio": si legge bene, lasciato così.
+  - Nessuna miglioria `[sviluppatore]` aperta nella lista: non ne ho presa un'altra.
+- Lasciato al revisore: rileggere le righe del piè di pagina in `index.html` e `styles.css` (nessun cambio dal 07/12); se possibile provare su un telefono vero il tocco su "Torna all'inizio" con la barra dell'indirizzo che compare e sparisce.
 
 ## Settimana precedente (2026-49, pull request #7 in attesa del titolare)
 
@@ -214,7 +220,7 @@ Una riga per miglioria, la prima in alto è la più importante. Tra parentesi qu
 - [x] [designer] Domande che si aprono scorrendo (proposta del designer, 23/11): apertura e chiusura morbide della risposta, solo CSS, ferme col movimento ridotto. Fatto dal designer; il 25/11 lo sviluppatore ha provato ricerca nella pagina e telefono, nessuna modifica. Rivisto il 27/11.
 - [x] [designer] Scelte senza bronzo (dalla nota del revisore del 30/10): pillole scelte del modulo in negativo `--ink`, miniatura della trama scelta con bordo `--ink`. Il bronzo resta ad azioni principali e strato in stampa. Fatto dal designer il 30/11. Rivisto il 04/12.
 - [x] [sviluppatore] Il dettaglio senza salti (dalle prove del 02/12): miniature tre per riga quando la colonna è stretta, così i nomi non si tagliano; altezza della descrizione fissa, così le miniature non si spostano a ogni cambio di trama. Fatto il 02/12. Rivisto il 04/12.
-- [ ] [designer] Piè di pagina con la mappa del sito (proposta del designer, 07/12): sezioni del menu, Contatti e "Torna all'inizio" a fine pagina, due colonne su telefono, link alti 44 px, niente bronzo. Fatto dal designer il 07/12; da provare dallo sviluppatore e rivedere.
+- [ ] [designer] Piè di pagina con la mappa del sito (proposta del designer, 07/12): sezioni del menu, Contatti e "Torna all'inizio" a fine pagina, due colonne su telefono, link alti 44 px, niente bronzo. Fatto dal designer il 07/12; provato dallo sviluppatore il 09/12 (tocco, intestazione fissa, tastiera), nessuna modifica. Da rivedere.
 - [x] [revisore] Controllo completo di contrasto e testi del sito attuale. Fatto nella revisione del 28/10 sera: testi secondari tutti sopra 4,5:1, testi in italiano corretti.
 
 ## Domande per il titolare
@@ -259,3 +265,4 @@ Una riga per miglioria, la prima in alto è la più importante. Tra parentesi qu
 - 2026-12-02 · sviluppatore · Scelte senza bronzo provate su telefono (contrasto 15-18:1, nessun salto di riga). Corretti due salti nel Dettaglio: nomi tagliati tra 861 e 940 px (ora tre miniature per riga) e miniature che si spostavano a ogni cambio di trama (altezza della descrizione fissa). PR #7 in bozza, tocca al revisore.
 - 2026-12-04 · revisore · Revisione della settimana 2026-49: tutto a posto, nessuna correzione al sito, pull request #7 segnata pronta.
 - 2026-12-07 · designer · Nessuna voce [designer] aperta: proposto e fatto il piè di pagina con la mappa del sito (sezioni, Contatti, Torna all'inizio). Branch settimana/2026-50 aperto sopra la 2026-49 (#1, #2, #3, #5, #6 e #7 non ancora unite), PR #8 in bozza.
+- 2026-12-09 · sviluppatore · Piè di pagina provato su telefono simulato e con la tastiera: titoli mai sotto l'intestazione, Tab in ordine con focus visibile, Torna all'inizio riparte dall'apertura. Nessuna modifica al sito. PR #8 in bozza, tocca al revisore.
