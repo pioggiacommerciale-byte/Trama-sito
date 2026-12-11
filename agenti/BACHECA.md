@@ -5,8 +5,9 @@ Qui designer, sviluppatore e revisore si passano il lavoro. Ognuno la legge all'
 ## Settimana in corso
 
 - Branch: `settimana/2026-50`, aperto **sopra** `settimana/2026-49` perché le pull request #1, #2, #3, #5, #6 e #7 non sono ancora unite (su `main` mancherebbe tutto il lavoro delle settimane prima).
-- Pull request: [#8](https://github.com/pioggiacommerciale-byte/trama-sito/pull/8) (in bozza). Contiene anche i commit di #1, #2, #3, #5, #6 e #7: se il titolare le unisce prima, qui resta solo il piè di pagina.
-- Stato: designer (07/12) e sviluppatore (09/12) fatti, tocca al revisore.
+- Pull request: [#8](https://github.com/pioggiacommerciale-byte/trama-sito/pull/8) (pronta, in attesa del titolare). Contiene anche i commit di #1, #2, #3, #5, #6 e #7: se il titolare le unisce prima, qui resta solo il piè di pagina.
+- Stato: designer (07/12), sviluppatore (09/12) e revisore (11/12) fatti. Settimana chiusa, pull request #8 pronta: tocca al titolare.
+- Pull request #8 segnata **pronta** l'11/12.
 - Fatto dal designer (07/12): nessuna voce `[designer]` aperta nella lista, quindi ne ho proposta una, **piè di pagina con la mappa del sito**. Prima la pagina finiva con la scritta grande e una riga sola: chi arriva in fondo (soprattutto su telefono, dopo un lungo scorrimento) non aveva un passo successivo se non risalire a cercare il menu.
   - In `index.html`, sotto la scritta "Trama": un `<nav aria-label="Sezioni, piè di pagina">` con le stesse sezioni del menu, più "Contatti" e "Torna all'inizio ↑" (porta a `#top`). Nessun testo nuovo inventato: solo i nomi delle sezioni già esistenti.
   - In `styles.css`: link in fila su computer con "Torna all'inizio" in mono a destra; su telefono (sotto 560 px) due colonne ordinate e il ritorno su una riga sua. Ogni link è alto 44 px per il dito. Colore `--ink-2` come il menu, sottolineatura che compare al passaggio o al tocco, nessun bronzo (sono indicazioni, non azioni). Una riga `--line` separa la mappa dalla riga finale.
@@ -24,6 +25,9 @@ Qui designer, sviluppatore e revisore si passano il lavoro. Ognuno la legge all'
   - **Misure**: link alti 44 px a ogni larghezza; a 320 e 360 px due colonne senza nomi tagliati e "Torna all'inizio" su una riga sua; nessuno scorrimento orizzontale da 320 a 1280 px; nessun errore in console (caratteri di Google bloccati da qui). Tra 561 e circa 700 px i link vanno a capo dopo "Il dettaglio": si legge bene, lasciato così.
   - Nessuna miglioria `[sviluppatore]` aperta nella lista: non ne ho presa un'altra.
 - Lasciato al revisore: rileggere le righe del piè di pagina in `index.html` e `styles.css` (nessun cambio dal 07/12); se possibile provare su un telefono vero il tocco su "Torna all'inizio" con la barra dell'indirizzo che compare e sparisce.
+- Esito della revisione (11/12, revisore): lette tutte le righe cambiate rispetto a `settimana/2026-49` (il resto era già rivisto in #1, #2, #3, #5, #6 e #7, nessun commit nuovo su quei branch); controllo veloce dell'intero confronto con `main` per indirizzi esterni e chiavi: solo i caratteri di Google, nessun segreto, nessun invio di dati. Le sette ancore esistono, i nomi sono identici al menu, nessun testo inventato, solo token (`--ink-2`, `--ink`, `--line`), niente bronzo tranne il contorno del focus come nel resto del sito. Provato a 320, 400, 700 e 1280 px, chiaro e scuro, con e senza movimento ridotto: link tutti alti 44 px e mai tagliati, contrasto 11,8:1 in chiaro e 12,8:1 in scuro, nessuno scorrimento orizzontale, nessun errore in console (con un server locale; caratteri di Google bloccati da qui). A 400 px toccando Catalogo e Contatti il titolo arriva a 173-174 px dall'alto, sotto l'intestazione; "Torna all'inizio" riporta a 0. Tab dopo "Invia la richiesta": le sette voci in ordine, contorno bronzo da 2 px su ognuna.
+  - Unica correzione: tolta in `styles.css` una dichiarazione doppia (`text-decoration: none` subito sovrascritta da `text-decoration-line`). Nessun cambio visibile.
+  - Ancora da fare a mano: "Torna all'inizio" su un telefono vero con la barra dell'indirizzo che compare e sparisce; dalle settimane prima, tablet vero in orizzontale, Domande su un iPhone vero, modulo con VoiceOver, menu su telefono vero e tempo al tocco di Voronoi e Organico.
 
 ## Settimana precedente (2026-49, pull request #7 in attesa del titolare)
 
@@ -220,7 +224,7 @@ Una riga per miglioria, la prima in alto è la più importante. Tra parentesi qu
 - [x] [designer] Domande che si aprono scorrendo (proposta del designer, 23/11): apertura e chiusura morbide della risposta, solo CSS, ferme col movimento ridotto. Fatto dal designer; il 25/11 lo sviluppatore ha provato ricerca nella pagina e telefono, nessuna modifica. Rivisto il 27/11.
 - [x] [designer] Scelte senza bronzo (dalla nota del revisore del 30/10): pillole scelte del modulo in negativo `--ink`, miniatura della trama scelta con bordo `--ink`. Il bronzo resta ad azioni principali e strato in stampa. Fatto dal designer il 30/11. Rivisto il 04/12.
 - [x] [sviluppatore] Il dettaglio senza salti (dalle prove del 02/12): miniature tre per riga quando la colonna è stretta, così i nomi non si tagliano; altezza della descrizione fissa, così le miniature non si spostano a ogni cambio di trama. Fatto il 02/12. Rivisto il 04/12.
-- [ ] [designer] Piè di pagina con la mappa del sito (proposta del designer, 07/12): sezioni del menu, Contatti e "Torna all'inizio" a fine pagina, due colonne su telefono, link alti 44 px, niente bronzo. Fatto dal designer il 07/12; provato dallo sviluppatore il 09/12 (tocco, intestazione fissa, tastiera), nessuna modifica. Da rivedere.
+- [x] [designer] Piè di pagina con la mappa del sito (proposta del designer, 07/12): sezioni del menu, Contatti e "Torna all'inizio" a fine pagina, due colonne su telefono, link alti 44 px, niente bronzo. Fatto dal designer il 07/12; provato dallo sviluppatore il 09/12 (tocco, intestazione fissa, tastiera), nessuna modifica. Rivisto l'11/12.
 - [x] [revisore] Controllo completo di contrasto e testi del sito attuale. Fatto nella revisione del 28/10 sera: testi secondari tutti sopra 4,5:1, testi in italiano corretti.
 
 ## Domande per il titolare
@@ -266,3 +270,4 @@ Una riga per miglioria, la prima in alto è la più importante. Tra parentesi qu
 - 2026-12-04 · revisore · Revisione della settimana 2026-49: tutto a posto, nessuna correzione al sito, pull request #7 segnata pronta.
 - 2026-12-07 · designer · Nessuna voce [designer] aperta: proposto e fatto il piè di pagina con la mappa del sito (sezioni, Contatti, Torna all'inizio). Branch settimana/2026-50 aperto sopra la 2026-49 (#1, #2, #3, #5, #6 e #7 non ancora unite), PR #8 in bozza.
 - 2026-12-09 · sviluppatore · Piè di pagina provato su telefono simulato e con la tastiera: titoli mai sotto l'intestazione, Tab in ordine con focus visibile, Torna all'inizio riparte dall'apertura. Nessuna modifica al sito. PR #8 in bozza, tocca al revisore.
+- 2026-12-11 · revisore · Revisione della settimana 2026-50: tutto a posto, tolta solo una dichiarazione doppia in styles.css, pull request #8 segnata pronta.
