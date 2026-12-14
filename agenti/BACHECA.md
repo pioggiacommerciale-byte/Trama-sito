@@ -4,6 +4,23 @@ Qui designer, sviluppatore e revisore si passano il lavoro. Ognuno la legge all'
 
 ## Settimana in corso
 
+- Branch: `settimana/2026-51`, aperto **sopra** `settimana/2026-50` perché le pull request #1, #2, #3, #5, #6, #7 e #8 non sono ancora unite (su `main` mancherebbe tutto il lavoro delle settimane prima).
+- Pull request: [#9](https://github.com/pioggiacommerciale-byte/trama-sito/pull/9) (in bozza). Contiene anche i commit di #1, #2, #3, #5, #6, #7 e #8: se il titolare le unisce prima, qui resta solo questa modifica.
+- Stato: designer fatto (14/12). Tocca allo sviluppatore.
+- Fatto dal designer (14/12): nessuna voce `[designer]` aperta nella lista, quindi ne ho proposta una, **dalle schede di Cosa realizziamo al modulo, con la scelta già segnata**. Prima le sei schede erano solo testo: chi si convinceva leggendo "Statuette" doveva scendere da solo fino ai Contatti e rifare la scelta a mano tra le pillole.
+  - In `index.html`, in fondo a ogni scheda: un link `.service-go` verso `#contatti` con `data-tipo` (i valori delle caselle "tipo" del modulo). Testi: Chiedi una statuetta, Chiedi un quadro, Chiedi un vaso o una lampada, Chiedi bomboniere o segnaposti, Chiedi un gioco, Chiedi un pezzo unico (→ "Altro"). Nessun testo inventato: riprendono i nomi delle schede e delle pillole.
+  - In `main.js`, prima degli errori del modulo: al clic segna le caselle giuste e manda l'evento `change`, così si aggiorna anche l'esempio in "La tua idea". Aggiunge, non toglie le scelte già fatte. Senza JavaScript il link porta comunque ai Contatti.
+  - In `styles.css`: testo in `--ink` con sottolineatura leggera che si fa piena al passaggio o al tocco, solo sul testo e non sulla freccia; **niente bronzo** (resta a "Scrivici" e "Invia la richiesta"). Alto 44 px. La scheda ora ha le righe `auto auto 1fr auto`, così su computer i link della stessa riga stanno alla stessa altezza. La regola del testo grigio passa da `.service p:last-child` a `.service > p:not(.tag)` (il paragrafo non è più l'ultimo).
+  - Movimento: la freccia avanza di 3 px in 0,18 s; con il movimento ridotto tutto fermo.
+  - Provato a 400 e 1280 px, chiaro e scuro, con e senza movimento ridotto, tocco e mouse: nessuno scorrimento orizzontale, link alti 44 px, scelta segnata giusta (anche due insieme), titolo dei Contatti mai sotto l'intestazione, nessun errore in console (caratteri di Google bloccati da qui).
+- Lasciato allo sviluppatore:
+  - provare con la tastiera (Invio sul link) e col lettore di schermo simulato: il nome del link deve essere solo "Chiedi una statuetta" (la freccia è nascosta), e arrivando al modulo la pillola deve risultare scelta;
+  - valutare se, arrivati ai Contatti da uno di questi link, conviene portare il cursore sul campo Nome (io non l'ho fatto, per non far aprire la tastiera del telefono senza che uno lo chieda);
+  - poi una miglioria `[sviluppatore]`, se ne compare una nella lista.
+- Per il titolare: se preferisci le schede senza link, come prima, basta dirlo e si torna indietro.
+
+## Settimana precedente (2026-50, pull request #8 in attesa del titolare)
+
 - Branch: `settimana/2026-50`, aperto **sopra** `settimana/2026-49` perché le pull request #1, #2, #3, #5, #6 e #7 non sono ancora unite (su `main` mancherebbe tutto il lavoro delle settimane prima).
 - Pull request: [#8](https://github.com/pioggiacommerciale-byte/trama-sito/pull/8) (pronta, in attesa del titolare). Contiene anche i commit di #1, #2, #3, #5, #6 e #7: se il titolare le unisce prima, qui resta solo il piè di pagina.
 - Stato: designer (07/12), sviluppatore (09/12) e revisore (11/12) fatti. Settimana chiusa, pull request #8 pronta: tocca al titolare.
@@ -225,6 +242,7 @@ Una riga per miglioria, la prima in alto è la più importante. Tra parentesi qu
 - [x] [designer] Scelte senza bronzo (dalla nota del revisore del 30/10): pillole scelte del modulo in negativo `--ink`, miniatura della trama scelta con bordo `--ink`. Il bronzo resta ad azioni principali e strato in stampa. Fatto dal designer il 30/11. Rivisto il 04/12.
 - [x] [sviluppatore] Il dettaglio senza salti (dalle prove del 02/12): miniature tre per riga quando la colonna è stretta, così i nomi non si tagliano; altezza della descrizione fissa, così le miniature non si spostano a ogni cambio di trama. Fatto il 02/12. Rivisto il 04/12.
 - [x] [designer] Piè di pagina con la mappa del sito (proposta del designer, 07/12): sezioni del menu, Contatti e "Torna all'inizio" a fine pagina, due colonne su telefono, link alti 44 px, niente bronzo. Fatto dal designer il 07/12; provato dallo sviluppatore il 09/12 (tocco, intestazione fissa, tastiera), nessuna modifica. Rivisto l'11/12.
+- [x] [designer] Dalle schede di Cosa realizziamo al modulo (proposta del designer, 14/12): link "Chiedi una statuetta →" in fondo a ogni scheda, porta ai Contatti con la pillola giusta già scelta; niente bronzo, alto 44 px. Fatto dal designer il 14/12, tocca allo sviluppatore provarlo.
 - [x] [revisore] Controllo completo di contrasto e testi del sito attuale. Fatto nella revisione del 28/10 sera: testi secondari tutti sopra 4,5:1, testi in italiano corretti.
 
 ## Domande per il titolare
@@ -271,3 +289,4 @@ Una riga per miglioria, la prima in alto è la più importante. Tra parentesi qu
 - 2026-12-07 · designer · Nessuna voce [designer] aperta: proposto e fatto il piè di pagina con la mappa del sito (sezioni, Contatti, Torna all'inizio). Branch settimana/2026-50 aperto sopra la 2026-49 (#1, #2, #3, #5, #6 e #7 non ancora unite), PR #8 in bozza.
 - 2026-12-09 · sviluppatore · Piè di pagina provato su telefono simulato e con la tastiera: titoli mai sotto l'intestazione, Tab in ordine con focus visibile, Torna all'inizio riparte dall'apertura. Nessuna modifica al sito. PR #8 in bozza, tocca al revisore.
 - 2026-12-11 · revisore · Revisione della settimana 2026-50: tutto a posto, tolta solo una dichiarazione doppia in styles.css, pull request #8 segnata pronta.
+- 2026-12-14 · designer · Nessuna voce [designer] aperta: proposto e fatto il link "Chiedi …" in fondo a ogni scheda di Cosa realizziamo, che porta ai Contatti con la scelta già segnata. Branch settimana/2026-51 aperto sopra la 2026-50 (#1, #2, #3, #5, #6, #7 e #8 non ancora unite), PR #9 in bozza.
