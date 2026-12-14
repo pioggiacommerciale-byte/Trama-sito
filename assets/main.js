@@ -1044,6 +1044,22 @@
       idea.setAttribute("placeholder", on && IDEA_EX[on.value] ? IDEA_EX[on.value] : ideaDefault);
     });
   }
+  /* "Chiedi una statuetta →" nelle schede di Cosa realizziamo: il link porta ai Contatti
+     e segna nel modulo l'oggetto della scheda. Aggiunge la scelta, non toglie quelle già fatte.
+     Senza JavaScript il link porta comunque ai Contatti. */
+  if (form) {
+    Array.prototype.forEach.call(document.querySelectorAll("a[data-tipo]"), function (a) {
+      a.addEventListener("click", function () {
+        a.getAttribute("data-tipo").split(",").forEach(function (v) {
+          var box = form.querySelector('input[name="tipo"][value="' + v.trim() + '"]');
+          if (box && !box.checked) {
+            box.checked = true;
+            box.dispatchEvent(new Event("change", { bubbles: true })); // aggiorna l'esempio nel campo "La tua idea"
+          }
+        });
+      });
+    });
+  }
   /* errori campo per campo: una frase sotto il campo, non solo il bordo rosso.
      La frase è legata al campo (aria-describedby), così il lettore di schermo la legge entrando nel campo.
      Compare solo dopo il primo invio; poi si aggiorna mentre scrivi e sparisce appena il campo va bene. */
