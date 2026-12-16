@@ -6,7 +6,7 @@ Qui designer, sviluppatore e revisore si passano il lavoro. Ognuno la legge all'
 
 - Branch: `settimana/2026-51`, aperto **sopra** `settimana/2026-50` perché le pull request #1, #2, #3, #5, #6, #7 e #8 non sono ancora unite (su `main` mancherebbe tutto il lavoro delle settimane prima).
 - Pull request: [#9](https://github.com/pioggiacommerciale-byte/trama-sito/pull/9) (in bozza). Contiene anche i commit di #1, #2, #3, #5, #6, #7 e #8: se il titolare le unisce prima, qui resta solo questa modifica.
-- Stato: designer fatto (14/12). Tocca allo sviluppatore.
+- Stato: designer (14/12) e sviluppatore (16/12) fatti. Tocca al revisore.
 - Fatto dal designer (14/12): nessuna voce `[designer]` aperta nella lista, quindi ne ho proposta una, **dalle schede di Cosa realizziamo al modulo, con la scelta già segnata**. Prima le sei schede erano solo testo: chi si convinceva leggendo "Statuette" doveva scendere da solo fino ai Contatti e rifare la scelta a mano tra le pillole.
   - In `index.html`, in fondo a ogni scheda: un link `.service-go` verso `#contatti` con `data-tipo` (i valori delle caselle "tipo" del modulo). Testi: Chiedi una statuetta, Chiedi un quadro, Chiedi un vaso o una lampada, Chiedi bomboniere o segnaposti, Chiedi un gioco, Chiedi un pezzo unico (→ "Altro"). Nessun testo inventato: riprendono i nomi delle schede e delle pillole.
   - In `main.js`, prima degli errori del modulo: al clic segna le caselle giuste e manda l'evento `change`, così si aggiorna anche l'esempio in "La tua idea". Aggiunge, non toglie le scelte già fatte. Senza JavaScript il link porta comunque ai Contatti.
@@ -18,6 +18,13 @@ Qui designer, sviluppatore e revisore si passano il lavoro. Ognuno la legge all'
   - valutare se, arrivati ai Contatti da uno di questi link, conviene portare il cursore sul campo Nome (io non l'ho fatto, per non far aprire la tastiera del telefono senza che uno lo chieda);
   - poi una miglioria `[sviluppatore]`, se ne compare una nella lista.
 - Per il titolare: se preferisci le schede senza link, come prima, basta dirlo e si torna indietro.
+- Fatto dallo sviluppatore (16/12): provati i link delle schede, **una correzione** al modulo.
+  - **Tastiera**: Invio su ogni link porta ai Contatti e segna le pillole giuste (anche due insieme: "Vaso, Lampada", "Segnaposto, Bomboniera"; con una scelta già fatta, la aggiunge). Il Tab seguente va dritto al campo Nome, perché il browser riparte dalla sezione raggiunta. Titolo dei Contatti a 174-175 px dall'alto su telefono e 225 px su computer, sotto l'intestazione (65 px).
+  - **Lettore di schermo** (simulato con l'albero di accessibilità di Chromium, niente VoiceOver vero da qui): i link si chiamano solo "Chiedi una statuetta", "Chiedi un quadro" ecc., la freccia non si legge. Ma la pillola scelta si chiamava **"✓ Statuetta"**: il segno del CSS veniva letto ("segno di spunta Statuetta, selezionato"). Ora il segno si vede ma non si legge (`content: "✓" / ""` in `styles.css`, come per il "!" degli errori; i browser vecchi lo leggono ancora, nessun danno). Nome ora "Statuetta", stato "selezionato". Vale per tutte le pillole, anche scelte a mano.
+  - **Cursore sul campo Nome: deciso di no.** Con la tastiera basta un Tab per arrivarci; su telefono il cursore aprirebbe la tastiera e coprirebbe le pillole appena segnate, che invece ora si vedono sullo schermo (a 400 px stanno a 635 px dall'alto su 740). Chi usa il lettore di schermo arriva alla sezione e trova le pillole già selezionate leggendo il modulo.
+  - Provato a 320, 400 (anche Pixel 7 al tocco) e 1280 px, chiaro e scuro, con e senza movimento ridotto: segno ✓ visibile come prima, nessuno scorrimento orizzontale, nessun errore in console (caratteri di Google bloccati da qui).
+  - Nessuna miglioria `[sviluppatore]` aperta nella lista: non ne ho presa un'altra.
+- Lasciato al revisore: rileggere la riga della pillola scelta in `styles.css` (`.chip input:checked + span::before`) e il blocco `a[data-tipo]` in `main.js`; se possibile provare con VoiceOver su un iPhone vero un link "Chiedi …" e poi la pillola scelta.
 
 ## Settimana precedente (2026-50, pull request #8 in attesa del titolare)
 
@@ -242,7 +249,7 @@ Una riga per miglioria, la prima in alto è la più importante. Tra parentesi qu
 - [x] [designer] Scelte senza bronzo (dalla nota del revisore del 30/10): pillole scelte del modulo in negativo `--ink`, miniatura della trama scelta con bordo `--ink`. Il bronzo resta ad azioni principali e strato in stampa. Fatto dal designer il 30/11. Rivisto il 04/12.
 - [x] [sviluppatore] Il dettaglio senza salti (dalle prove del 02/12): miniature tre per riga quando la colonna è stretta, così i nomi non si tagliano; altezza della descrizione fissa, così le miniature non si spostano a ogni cambio di trama. Fatto il 02/12. Rivisto il 04/12.
 - [x] [designer] Piè di pagina con la mappa del sito (proposta del designer, 07/12): sezioni del menu, Contatti e "Torna all'inizio" a fine pagina, due colonne su telefono, link alti 44 px, niente bronzo. Fatto dal designer il 07/12; provato dallo sviluppatore il 09/12 (tocco, intestazione fissa, tastiera), nessuna modifica. Rivisto l'11/12.
-- [x] [designer] Dalle schede di Cosa realizziamo al modulo (proposta del designer, 14/12): link "Chiedi una statuetta →" in fondo a ogni scheda, porta ai Contatti con la pillola giusta già scelta; niente bronzo, alto 44 px. Fatto dal designer il 14/12, tocca allo sviluppatore provarlo.
+- [x] [designer] Dalle schede di Cosa realizziamo al modulo (proposta del designer, 14/12): link "Chiedi una statuetta →" in fondo a ogni scheda, porta ai Contatti con la pillola giusta già scelta; niente bronzo, alto 44 px. Fatto dal designer il 14/12; provato dallo sviluppatore il 16/12 (tastiera, lettore di schermo simulato), segno ✓ delle pillole nascosto al lettore di schermo. Tocca al revisore.
 - [x] [revisore] Controllo completo di contrasto e testi del sito attuale. Fatto nella revisione del 28/10 sera: testi secondari tutti sopra 4,5:1, testi in italiano corretti.
 
 ## Domande per il titolare
@@ -290,3 +297,4 @@ Una riga per miglioria, la prima in alto è la più importante. Tra parentesi qu
 - 2026-12-09 · sviluppatore · Piè di pagina provato su telefono simulato e con la tastiera: titoli mai sotto l'intestazione, Tab in ordine con focus visibile, Torna all'inizio riparte dall'apertura. Nessuna modifica al sito. PR #8 in bozza, tocca al revisore.
 - 2026-12-11 · revisore · Revisione della settimana 2026-50: tutto a posto, tolta solo una dichiarazione doppia in styles.css, pull request #8 segnata pronta.
 - 2026-12-14 · designer · Nessuna voce [designer] aperta: proposto e fatto il link "Chiedi …" in fondo a ogni scheda di Cosa realizziamo, che porta ai Contatti con la scelta già segnata. Branch settimana/2026-51 aperto sopra la 2026-50 (#1, #2, #3, #5, #6, #7 e #8 non ancora unite), PR #9 in bozza.
+- 2026-12-16 · sviluppatore · Link "Chiedi …" provati con tastiera e lettore di schermo simulato: scelta giusta, Tab va su Nome, titolo sotto l'intestazione. Corretto: la pillola scelta veniva letta "✓ Statuetta", ora solo "Statuetta, selezionato". Cursore su Nome non aggiunto (aprirebbe la tastiera del telefono). PR #9 in bozza, tocca al revisore.
