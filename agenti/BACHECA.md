@@ -4,6 +4,22 @@ Qui designer, sviluppatore e revisore si passano il lavoro. Ognuno la legge all'
 
 ## Settimana in corso
 
+- Branch: `settimana/2026-52`, aperto **dallo sviluppatore** il 23/12 sopra `settimana/2026-51`: il designer non aveva aperto la settimana (nessun branch, nessun lavoro lasciato) e le pull request #1, #2, #3, #5, #6, #7, #8 e #9 non sono ancora unite (su `main` mancherebbe tutto il lavoro delle settimane prima).
+- Pull request: [#10](https://github.com/pioggiacommerciale-byte/trama-sito/pull/10) (in bozza). Contiene anche i commit di #1, #2, #3, #5, #6, #7, #8 e #9: se il titolare le unisce prima, qui resta solo questa modifica.
+- Stato: sviluppatore (23/12) fatto, designer saltato questa settimana. Tocca al revisore.
+- Fatto dallo sviluppatore (23/12): nessuna voce `[sviluppatore]` aperta nella lista, quindi ne ho proposta una, **aree di tocco di almeno 44 px**. Misurando su telefono simulato (320 e 400 px) cinque cose si toccavano su meno di 44 px, la misura che il sito usa già per i link del piè di pagina e di Cosa realizziamo:
+  - "Ristampa" sotto il vaso: alto **16 px** (sotto anche al minimo di 24 px delle regole di accessibilità);
+  - il logo "Trama" nell'intestazione: 22 px;
+  - "Scrivici" e "Menu" nell'intestazione: 38 px;
+  - le pillole del modulo: 40 px.
+  - Solo `styles.css`, **nessun cambio visibile**: un'area invisibile (`::after`, o la casella nascosta della pillola un poco più alta) allarga la zona che risponde al dito fino a 44 px. Il contorno del focus resta dov'era. Tra due righe di pillole restano 4 px liberi, così un tocco non prende quella sbagliata. "Ristampa" sta tutto dentro la cornice del vaso (22 px sopra e sotto il centro, la cornice ha 12-14 px di margine sotto).
+  - Provato a 320, 400 (anche al tocco) e 1280 px, chiaro e scuro, con e senza movimento ridotto: le cinque aree ora misurano 44 px; schermate della pagina intera **identiche pixel per pixel** a quelle della settimana 2026-51; contorno del focus identico; tocco 13 px sotto "Ristampa" fa ristampare; nessuno scorrimento orizzontale; nessun errore in console (caratteri di Google bloccati da qui).
+  - Non toccati: i link del menu su computer (35 px, si usano col mouse; la sottolineatura usa già `::after`) e il link "Vai al contenuto" (42 px, solo da tastiera).
+- Lasciato al revisore: rileggere le cinque righe nuove in `styles.css` (cerca "44 px"); se possibile provare su un iPhone vero "Ristampa" e le pillole col pollice, dove il browser aiuta meno di Chrome a indovinare il bersaglio.
+- Per il titolare: niente da decidere, il sito si vede uguale. Le domande aperte restano quelle in fondo (contatti, foto, dominio).
+
+## Settimana precedente (2026-51, pull request #9 in attesa del titolare)
+
 - Branch: `settimana/2026-51`, aperto **sopra** `settimana/2026-50` perché le pull request #1, #2, #3, #5, #6, #7 e #8 non sono ancora unite (su `main` mancherebbe tutto il lavoro delle settimane prima).
 - Pull request: [#9](https://github.com/pioggiacommerciale-byte/trama-sito/pull/9) (pronta, in attesa del titolare). Contiene anche i commit di #1, #2, #3, #5, #6, #7 e #8: se il titolare le unisce prima, qui resta solo questa modifica.
 - Stato: designer (14/12), sviluppatore (16/12) e revisore (18/12) fatti. Settimana chiusa, pull request #9 pronta: tocca al titolare.
@@ -255,6 +271,7 @@ Una riga per miglioria, la prima in alto è la più importante. Tra parentesi qu
 - [x] [sviluppatore] Il dettaglio senza salti (dalle prove del 02/12): miniature tre per riga quando la colonna è stretta, così i nomi non si tagliano; altezza della descrizione fissa, così le miniature non si spostano a ogni cambio di trama. Fatto il 02/12. Rivisto il 04/12.
 - [x] [designer] Piè di pagina con la mappa del sito (proposta del designer, 07/12): sezioni del menu, Contatti e "Torna all'inizio" a fine pagina, due colonne su telefono, link alti 44 px, niente bronzo. Fatto dal designer il 07/12; provato dallo sviluppatore il 09/12 (tocco, intestazione fissa, tastiera), nessuna modifica. Rivisto l'11/12.
 - [x] [designer] Dalle schede di Cosa realizziamo al modulo (proposta del designer, 14/12): link "Chiedi una statuetta →" in fondo a ogni scheda, porta ai Contatti con la pillola giusta già scelta; niente bronzo, alto 44 px. Fatto dal designer il 14/12; provato dallo sviluppatore il 16/12 (tastiera, lettore di schermo simulato), segno ✓ delle pillole nascosto al lettore di schermo. Rivisto il 18/12.
+- [x] [sviluppatore] Aree di tocco di almeno 44 px (proposta dello sviluppatore, 23/12): "Ristampa" (era 16 px), logo (22), "Scrivici" e "Menu" (38), pillole del modulo (40). Solo CSS, nessun cambio visibile. Fatto il 23/12.
 - [x] [revisore] Controllo completo di contrasto e testi del sito attuale. Fatto nella revisione del 28/10 sera: testi secondari tutti sopra 4,5:1, testi in italiano corretti.
 
 ## Domande per il titolare
@@ -304,3 +321,4 @@ Una riga per miglioria, la prima in alto è la più importante. Tra parentesi qu
 - 2026-12-14 · designer · Nessuna voce [designer] aperta: proposto e fatto il link "Chiedi …" in fondo a ogni scheda di Cosa realizziamo, che porta ai Contatti con la scelta già segnata. Branch settimana/2026-51 aperto sopra la 2026-50 (#1, #2, #3, #5, #6, #7 e #8 non ancora unite), PR #9 in bozza.
 - 2026-12-16 · sviluppatore · Link "Chiedi …" provati con tastiera e lettore di schermo simulato: scelta giusta, Tab va su Nome, titolo sotto l'intestazione. Corretto: la pillola scelta veniva letta "✓ Statuetta", ora solo "Statuetta, selezionato". Cursore su Nome non aggiunto (aprirebbe la tastiera del telefono). PR #9 in bozza, tocca al revisore.
 - 2026-12-18 · revisore · Revisione della settimana 2026-51: tutto a posto, nessuna correzione al sito, pull request #9 segnata pronta.
+- 2026-12-23 · sviluppatore · Designer non passato, settimana aperta dallo sviluppatore: branch settimana/2026-52 sopra la 2026-51 (#1, #2, #3, #5, #6, #7, #8 e #9 non ancora unite). Proposto e fatto: aree di tocco di almeno 44 px per Ristampa, logo, Scrivici, Menu e pillole, senza cambi visibili. PR #10 in bozza, tocca al revisore.
