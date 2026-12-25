@@ -5,8 +5,9 @@ Qui designer, sviluppatore e revisore si passano il lavoro. Ognuno la legge all'
 ## Settimana in corso
 
 - Branch: `settimana/2026-52`, aperto **dallo sviluppatore** il 23/12 sopra `settimana/2026-51`: il designer non aveva aperto la settimana (nessun branch, nessun lavoro lasciato) e le pull request #1, #2, #3, #5, #6, #7, #8 e #9 non sono ancora unite (su `main` mancherebbe tutto il lavoro delle settimane prima).
-- Pull request: [#10](https://github.com/pioggiacommerciale-byte/trama-sito/pull/10) (in bozza). Contiene anche i commit di #1, #2, #3, #5, #6, #7, #8 e #9: se il titolare le unisce prima, qui resta solo questa modifica.
-- Stato: sviluppatore (23/12) fatto, designer saltato questa settimana. Tocca al revisore.
+- Pull request: [#10](https://github.com/pioggiacommerciale-byte/trama-sito/pull/10) (pronta, in attesa del titolare). Contiene anche i commit di #1, #2, #3, #5, #6, #7, #8 e #9: se il titolare le unisce prima, qui resta solo questa modifica.
+- Stato: sviluppatore (23/12) e revisore (25/12) fatti, designer saltato questa settimana. Settimana chiusa, pull request #10 pronta: tocca al titolare.
+- Pull request #10 segnata **pronta** il 25/12.
 - Fatto dallo sviluppatore (23/12): nessuna voce `[sviluppatore]` aperta nella lista, quindi ne ho proposta una, **aree di tocco di almeno 44 px**. Misurando su telefono simulato (320 e 400 px) cinque cose si toccavano su meno di 44 px, la misura che il sito usa già per i link del piè di pagina e di Cosa realizziamo:
   - "Ristampa" sotto il vaso: alto **16 px** (sotto anche al minimo di 24 px delle regole di accessibilità);
   - il logo "Trama" nell'intestazione: 22 px;
@@ -17,6 +18,10 @@ Qui designer, sviluppatore e revisore si passano il lavoro. Ognuno la legge all'
   - Non toccati: i link del menu su computer (35 px, si usano col mouse; la sottolineatura usa già `::after`) e il link "Vai al contenuto" (42 px, solo da tastiera).
 - Lasciato al revisore: rileggere le cinque righe nuove in `styles.css` (cerca "44 px"); se possibile provare su un iPhone vero "Ristampa" e le pillole col pollice, dove il browser aiuta meno di Chrome a indovinare il bersaglio.
 - Per il titolare: niente da decidere, il sito si vede uguale. Le domande aperte restano quelle in fondo (contatti, foto, dominio).
+- Esito della revisione (25/12, revisore): lette tutte le righe cambiate rispetto a `settimana/2026-51` (il resto era già rivisto in #1, #2, #3, #5, #6, #7, #8 e #9, nessun commit nuovo su quei branch); controllo veloce dell'intero confronto con `main` per indirizzi esterni e chiavi: solo i caratteri di Google, nessun segreto, nessun invio di dati. Nessun testo cambiato, nessun colore nuovo: le aree nuove sono trasparenti, quindi niente token da controllare. Le `::after` nuove non si scontrano con altre (il segno del menu usa `.menu-ico`, la sottolineatura del menu `.nav a`).
+  - Provato a 320, 400 (al tocco) e 1280 px, chiaro e scuro, con e senza movimento ridotto: misurato col punto toccato, logo, Scrivici, Menu, Ristampa e pillole rispondono su 44 px (Ristampa e pillole a scorrimento finito); schermate della pagina intera identiche byte per byte a quelle di `settimana/2026-51` (400 px chiaro e scuro, 1280 px scuro); nessuno scorrimento orizzontale; nessun errore in console a parte i caratteri di Google bloccati da qui.
+  - Una correzione, solo in un commento di `styles.css`: l'area di "Scrivici" e "Menu" sporge 3 px oltre il bordo, non 4 (la misura di 44 px era già giusta).
+  - Ancora da fare a mano: "Ristampa" e pillole col pollice su un iPhone vero; dalle settimane prima, VoiceOver su iPhone vero (link "Chiedi …", pillola scelta, modulo), "Torna all'inizio" con la barra dell'indirizzo, tablet in orizzontale, Domande su iPhone, menu su telefono vero e tempo al tocco di Voronoi e Organico.
 
 ## Settimana precedente (2026-51, pull request #9 in attesa del titolare)
 
@@ -322,3 +327,4 @@ Una riga per miglioria, la prima in alto è la più importante. Tra parentesi qu
 - 2026-12-16 · sviluppatore · Link "Chiedi …" provati con tastiera e lettore di schermo simulato: scelta giusta, Tab va su Nome, titolo sotto l'intestazione. Corretto: la pillola scelta veniva letta "✓ Statuetta", ora solo "Statuetta, selezionato". Cursore su Nome non aggiunto (aprirebbe la tastiera del telefono). PR #9 in bozza, tocca al revisore.
 - 2026-12-18 · revisore · Revisione della settimana 2026-51: tutto a posto, nessuna correzione al sito, pull request #9 segnata pronta.
 - 2026-12-23 · sviluppatore · Designer non passato, settimana aperta dallo sviluppatore: branch settimana/2026-52 sopra la 2026-51 (#1, #2, #3, #5, #6, #7, #8 e #9 non ancora unite). Proposto e fatto: aree di tocco di almeno 44 px per Ristampa, logo, Scrivici, Menu e pillole, senza cambi visibili. PR #10 in bozza, tocca al revisore.
+- 2026-12-25 · revisore · Revisione della settimana 2026-52: tutto a posto, corretto solo un commento in styles.css (3 px, non 4), pull request #10 segnata pronta.

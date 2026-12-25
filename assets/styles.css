@@ -196,7 +196,7 @@ h3 {
 .btn-ghost { border-color: color-mix(in srgb, var(--ink) 22%, transparent); color: var(--ink); background: transparent; }
 .btn-ghost:hover { border-color: var(--ink-3); }
 .btn-sm { min-height: 38px; padding: 8px 14px; font-size: 14.5px; border-radius: 9px; position: relative; }
-/* bottoni piccoli dell'intestazione ("Scrivici", "Menu"): si vedono alti 38 px, si toccano su 44 (4 px oltre il bordo di 1 px) */
+/* bottoni piccoli dell'intestazione ("Scrivici", "Menu"): si vedono alti 38 px, si toccano su 44 (3 px oltre il bordo, sopra e sotto) */
 .btn-sm::after, .menu-btn::after { content: ""; position: absolute; left: -1px; right: -1px; top: -4px; bottom: -4px; }
 .link {
   border: 0; background: none; padding: 0; cursor: pointer; color: inherit;
