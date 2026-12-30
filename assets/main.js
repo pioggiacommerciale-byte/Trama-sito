@@ -648,7 +648,7 @@
      Se nessuno sceglie, le trame si alternano da sole. Movimento ridotto: trama intera e ferma, niente alternanza. */
   var trame = (function () {
     var stage = document.getElementById("trCanvas");
-    var none = { redraw: function () {}, boot: function () {} };
+    var none = { redraw: function () {}, boot: function () {}, printFull: function () {} };
     if (!stage) return none;
     var picker = document.getElementById("trPicker");
     var nameEl = document.getElementById("trName"), descEl = document.getElementById("trDesc"), readEl = document.getElementById("trRead");
@@ -904,6 +904,9 @@
     }
     return {
       boot: function () { if (!("IntersectionObserver" in window)) start(); },
+      // prima di stampare: la trama intera e ferma, anche se la sezione non è ancora stata vista
+      // (dopo la stampa, se la trama si stava stampando, l'animazione riprende da sola)
+      printFull: function () { if (!img) img = imageFor(cur); draw(1, 0); setRead(1); },
       // ricalcola le trame solo se cambiano tema o larghezza: su telefono la barra dell'indirizzo
       // che compare e sparisce manda "resize" di continuo, e ogni trama costa decine di millisecondi
       redraw: function () {
@@ -925,6 +928,27 @@
   function onTheme() { redrawAll(); }
   if (darkMq.addEventListener) darkMq.addEventListener("change", onTheme);
   new MutationObserver(onTheme).observe(root, { attributes: true, attributeFilter: ["data-theme", "class"] });
+  /* stampa e "Salva come PDF": colori del tema chiaro (anche col telefono in tema scuro, così su carta
+     niente riquadri neri) e risposte delle Domande aperte. Dopo la stampa tutto torna com'era. */
+  var printState = null;
+  window.addEventListener("beforeprint", function () {
+    if (printState) return;
+    printState = { theme: root.getAttribute("data-theme"), opened: [] };
+    Array.prototype.forEach.call(document.querySelectorAll(".faq details:not([open])"), function (d) {
+      d.open = true; printState.opened.push(d);
+    });
+    if (printState.theme !== "light") { root.setAttribute("data-theme", "light"); redrawAll(); }
+    trame.printFull();
+  });
+  window.addEventListener("afterprint", function () {
+    if (!printState) return;
+    var s = printState; printState = null;
+    s.opened.forEach(function (d) { d.open = false; });
+    if (s.theme !== "light") {
+      if (s.theme === null) root.removeAttribute("data-theme"); else root.setAttribute("data-theme", s.theme);
+      redrawAll();
+    }
+  });
   var resizeT = 0;
   window.addEventListener("resize", function () {
     clearTimeout(resizeT);
