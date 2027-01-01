@@ -910,7 +910,9 @@
       // ricalcola le trame solo se cambiano tema o larghezza: su telefono la barra dell'indirizzo
       // che compare e sparisce manda "resize" di continuo, e ogni trama costa decine di millisecondi
       redraw: function () {
-        if (!started) return;
+        // non ancora partita: nessun ridisegno, ma via le trame già calcolate (la stampa le prepara
+        // coi colori chiari: senza questo, col tema scuro la sezione partirebbe coi colori sbagliati)
+        if (!started) { cache = {}; img = null; return; }
         var s = getComputedStyle(root), sig = s.getPropertyValue("--fil-lit") + s.getPropertyValue("--stage") + stageSize().join("x") + (window.devicePixelRatio || 1);
         if (sig === lastSig) return;
         lastSig = sig; cache = {}; holdInfo(); drawThumbs(); img = imageFor(cur); if (!raf) { draw(1, 0); setRead(1); }
